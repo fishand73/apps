@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — SynthBridge KeyCaster</title>
+    <style>
+        :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --dim: #94a3b8; --accent: #22d3ee; --border: rgba(255,255,255,0.08); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+        .container { max-width: 720px; margin: 0 auto; padding: 40px 24px 60px; }
+        .lang-switch { text-align: right; margin-bottom: 24px; }
+        .lang-switch a { color: var(--accent); text-decoration: none; font-size: 0.9rem; padding: 6px 14px; border: 1px solid var(--border); border-radius: 6px; }
+        .lang-switch a:hover { background: rgba(34,211,238,0.1); }
+        h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+        .subtitle { color: var(--dim); font-size: 0.9rem; margin-bottom: 32px; }
+        h2 { font-size: 1.15rem; font-weight: 600; margin: 28px 0 12px; color: var(--accent); }
+        p, ul { margin-bottom: 16px; color: var(--dim); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 6px; }
+        strong { color: var(--text); }
+        code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--dim); font-size: 0.8rem; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="lang-switch"><a href="zh.html">中文版</a></div>
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">SynthBridge KeyCaster · Last updated: April 18, 2026</p>
+
+    <h2>Overview</h2>
+    <p>SynthBridge KeyCaster ("the App") is developed by <strong>Novaryn</strong> as part of the SynthBridge product series. The App turns a Bluetooth or USB keyboard into a virtual MIDI controller. This policy explains how the App handles your data. It is deliberately short because the App is designed to handle as little data as possible.</p>
+
+    <h2>Data Collection</h2>
+    <p><strong>We do not collect, store, transmit, or share any personal data.</strong></p>
+    <ul>
+        <li>No account or sign-up is required.</li>
+        <li>No analytics, telemetry, or tracking SDKs are integrated.</li>
+        <li>No advertising networks are used.</li>
+        <li>No crash reports are sent automatically.</li>
+    </ul>
+
+    <h2>Data Stored Locally on Your Device</h2>
+    <p>The App stores the following data <strong>only on your device</strong>:</p>
+    <ul>
+        <li><strong>Custom presets</strong> — the MIDI mappings you create, edit, duplicate, or import (stored in Room / SQLite).</li>
+        <li><strong>Settings</strong> — your active preset, default MIDI channel, default velocity, global velocity slider value, and onboarding-completion flag (stored in Android DataStore).</li>
+    </ul>
+    <p>This data never leaves your device unless you explicitly export a preset via the system file picker.</p>
+
+    <h2>Hardware Access</h2>
+    <p>The App accesses the following hardware for its core function:</p>
+    <ul>
+        <li><strong>Bluetooth / USB input keyboard</strong> — Android routes key events to the App via the standard HID pipeline; we do not pair, discover, or read any other Bluetooth / USB data.</li>
+        <li><strong>MIDI framework</strong> — the App registers as a virtual MIDI output device using <code>android.media.midi.MidiDeviceService</code>. Other MIDI-capable apps on the same device may read the MIDI stream we produce (this is the entire purpose of the App).</li>
+    </ul>
+
+    <h2>Permissions Requested</h2>
+    <ul>
+        <li><code>BIND_MIDI_DEVICE_SERVICE</code> — expose a virtual MIDI source to the system (required).</li>
+        <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SPECIAL_USE</code> — keep the preset-switch notification alive while the App is in the background.</li>
+        <li><code>POST_NOTIFICATIONS</code> (Android 13+) — show the preset-switch notification.</li>
+        <li><strong>Accessibility Service</strong> — continue reading the hardware keyboard while another app is in the foreground. Fully optional; the App works without it.</li>
+    </ul>
+    <p>No other runtime permissions are requested.</p>
+
+    <h2>The Accessibility Service</h2>
+    <p>When the user manually enables the <em>KeyCaster Global Capture</em> accessibility service, the App receives key events from the system while other apps are in the foreground. These key events are:</p>
+    <ul>
+        <li>Used <strong>only</strong> to produce MIDI messages on the virtual MIDI device this App publishes.</li>
+        <li><strong>Never</strong> logged, stored, or transmitted off-device.</li>
+        <li><strong>Never</strong> inspected for character content — only the raw <code>keyCode</code> (e.g. <code>KEYCODE_A</code>) is read.</li>
+    </ul>
+    <p>The App does not read screen content, window titles, notifications, or any other accessibility data.</p>
+
+    <h2>Third-Party Services</h2>
+    <p>None. No analytics, advertising, or tracking SDKs are embedded.</p>
+
+    <h2>Children's Privacy</h2>
+    <p>The App does not target children specifically. It does not collect personal information from anyone regardless of age.</p>
+
+    <h2>Changes to This Policy</h2>
+    <p>If we ever change what data is handled, this policy will be updated and the new version will ship with the next App release. Material changes will be highlighted in the release notes.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this privacy policy can be sent to:</p>
+    <p><strong>novaryn@64bit.us</strong></p>
+
+    <div class="footer">
+        &copy; 2026 Novaryn. All rights reserved.
+    </div>
+</div>
+</body>
+</html>

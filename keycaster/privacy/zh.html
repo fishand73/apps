@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隐私政策 — 音桥 KeyCaster</title>
+    <style>
+        :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --dim: #94a3b8; --accent: #22d3ee; --border: rgba(255,255,255,0.08); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+        .container { max-width: 720px; margin: 0 auto; padding: 40px 24px 60px; }
+        .lang-switch { text-align: right; margin-bottom: 24px; }
+        .lang-switch a { color: var(--accent); text-decoration: none; font-size: 0.9rem; padding: 6px 14px; border: 1px solid var(--border); border-radius: 6px; }
+        .lang-switch a:hover { background: rgba(34,211,238,0.1); }
+        h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+        .subtitle { color: var(--dim); font-size: 0.9rem; margin-bottom: 32px; }
+        h2 { font-size: 1.15rem; font-weight: 600; margin: 28px 0 12px; color: var(--accent); }
+        p, ul { margin-bottom: 16px; color: var(--dim); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 6px; }
+        strong { color: var(--text); }
+        code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--dim); font-size: 0.8rem; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="lang-switch"><a href="index.html">English</a></div>
+    <h1>隐私政策</h1>
+    <p class="subtitle">音桥 KeyCaster · 最后更新:2026 年 4 月 18 日</p>
+
+    <h2>概述</h2>
+    <p>音桥 KeyCaster(SynthBridge KeyCaster,以下简称"本应用")由 <strong>Novaryn</strong> 开发,是 SynthBridge 系列产品之一。本应用可将蓝牙或 USB 键盘转换为虚拟 MIDI 控制器。本政策说明本应用如何处理您的数据——内容刻意简短,因为本应用被设计为尽可能少地触碰数据。</p>
+
+    <h2>数据收集</h2>
+    <p><strong>我们不收集、存储、传输或分享任何个人数据。</strong></p>
+    <ul>
+        <li>无需注册账号。</li>
+        <li>未集成任何分析、遥测或跟踪 SDK。</li>
+        <li>未接入任何广告网络。</li>
+        <li>不会自动上报崩溃日志。</li>
+    </ul>
+
+    <h2>本地存储的数据</h2>
+    <p>本应用仅在<strong>您的设备上</strong>存储以下数据:</p>
+    <ul>
+        <li><strong>自定义预设</strong> —— 您创建、编辑、复制或导入的 MIDI 映射(Room / SQLite)。</li>
+        <li><strong>应用设置</strong> —— 当前激活的预设、默认 MIDI 通道、默认力度、全局力度滑块值、新手引导完成标志(Android DataStore)。</li>
+    </ul>
+    <p>除非您主动通过系统文件选择器导出预设,这些数据永远不会离开您的设备。</p>
+
+    <h2>硬件访问</h2>
+    <p>本应用访问以下硬件以实现核心功能:</p>
+    <ul>
+        <li><strong>蓝牙 / USB 输入键盘</strong> —— Android 通过标准 HID 通道将按键事件分派给本应用;我们不做任何蓝牙/USB 配对、扫描或读取其他数据。</li>
+        <li><strong>MIDI 框架</strong> —— 本应用通过 <code>android.media.midi.MidiDeviceService</code> 注册为虚拟 MIDI 输出设备。设备上其他支持 MIDI 的应用可以读取本应用产生的 MIDI 流(这是本应用的核心用途)。</li>
+    </ul>
+
+    <h2>请求的权限</h2>
+    <ul>
+        <li><code>BIND_MIDI_DEVICE_SERVICE</code> —— 向系统暴露虚拟 MIDI 源(必需)。</li>
+        <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SPECIAL_USE</code> —— 在应用后台时维持预设切换通知。</li>
+        <li><code>POST_NOTIFICATIONS</code>(Android 13+) —— 显示预设切换通知。</li>
+        <li><strong>无障碍服务</strong> —— 当其他应用在前台时继续读取硬件键盘事件。完全可选,不开启也能正常使用。</li>
+    </ul>
+    <p>未请求其他运行时权限。</p>
+
+    <h2>关于无障碍服务</h2>
+    <p>当用户在系统设置里手动启用 <em>KeyCaster 全局捕获</em> 无障碍服务后,本应用可以在其他应用位于前台时接收到按键事件。这些按键事件:</p>
+    <ul>
+        <li><strong>仅用于</strong>向本应用所发布的虚拟 MIDI 设备发送 MIDI 消息。</li>
+        <li><strong>不会</strong>被记录、存储或传输出设备。</li>
+        <li><strong>不会</strong>检查字符内容 —— 仅读取原始键码(如 <code>KEYCODE_A</code>)。</li>
+    </ul>
+    <p>本应用不会读取屏幕内容、窗口标题、通知或其他任何无障碍数据。</p>
+
+    <h2>第三方服务</h2>
+    <p>无。未集成任何分析、广告或跟踪 SDK。</p>
+
+    <h2>儿童隐私</h2>
+    <p>本应用并非特别针对儿童设计,也不会收集任何年龄用户的个人数据。</p>
+
+    <h2>政策变更</h2>
+    <p>如果处理的数据范围发生变化,本政策将同步更新,并随下一次应用发布一起上线。重要变更会在版本更新说明中显著标注。</p>
+
+    <h2>联系方式</h2>
+    <p>如对本隐私政策有任何疑问,请通过以下方式联系我们:</p>
+    <p><strong>novaryn@64bit.us</strong></p>
+
+    <div class="footer">
+        &copy; 2026 Novaryn. 保留所有权利。
+    </div>
+</div>
+</body>
+</html>
