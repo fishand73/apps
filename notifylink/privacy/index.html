@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — NotifyLink</title>
+    <style>
+        :root { --bg: #0f172a; --text: #e2e8f0; --dim: #94a3b8; --accent: #22d3ee; --border: rgba(255,255,255,0.08); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+        .container { max-width: 760px; margin: 0 auto; padding: 40px 24px 60px; }
+        .lang-switch { text-align: right; margin-bottom: 24px; }
+        .lang-switch a { color: var(--accent); text-decoration: none; font-size: 0.9rem; padding: 6px 14px; border: 1px solid var(--border); border-radius: 6px; }
+        .lang-switch a:hover { background: rgba(34,211,238,0.1); }
+        h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+        .subtitle { color: var(--dim); font-size: 0.9rem; margin-bottom: 32px; }
+        h2 { font-size: 1.15rem; font-weight: 600; margin: 28px 0 12px; color: var(--accent); }
+        p, ul { margin-bottom: 16px; color: var(--dim); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 6px; }
+        strong { color: var(--text); }
+        code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--dim); font-size: 0.8rem; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="lang-switch"><a href="zh.html">中文版</a></div>
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">NotifyLink · Last updated: May 9, 2026</p>
+
+    <h2>Overview</h2>
+    <p>NotifyLink ("the App") is developed by <strong>Novaryn</strong>. The App forwards Android notifications between your paired devices through an encrypted relay server. This policy explains what data the App handles and how it is protected.</p>
+
+    <h2>Account and Identity</h2>
+    <p>The App does not require an account, email address, phone number, or real name. During pairing, the App creates a random channel ID, a device ID, a device token, and a display name for routing between your paired devices.</p>
+
+    <h2>Notification Access</h2>
+    <p>On a secondary device, the App can read notifications only after you manually grant Android notification listener access. When enabled, the App may read notification data needed for forwarding and remote actions, including:</p>
+    <ul>
+        <li>App name and package name.</li>
+        <li>Notification title, body text, message lines, timestamps, and notification metadata.</li>
+        <li>Notification buttons and quick reply fields when available.</li>
+        <li>Notification status needed to mirror or clear forwarded notifications.</li>
+    </ul>
+    <p>You can revoke notification listener access in Android system settings at any time. You can also disable forwarding for specific apps and notification channels inside the App.</p>
+
+    <h2>End-to-End Encryption</h2>
+    <p>Notification content and remote control commands are encrypted on your device with an AES-256-GCM key created during pairing. The relay server does not receive or store this AES key, so it cannot decrypt notification content or command content.</p>
+    <p>The pairing QR code or pairing text contains the server URL, channel ID, and AES key. Treat it as sensitive and share it only with devices you control.</p>
+
+    <h2>Relay Server Data</h2>
+    <p>If you use the built-in official relay server, the server processes and stores only what is needed to route messages between paired devices:</p>
+    <ul>
+        <li>Channel ID, device IDs, device tokens, roles, and display names.</li>
+        <li>Encrypted notification payloads and encrypted command payloads, plus nonces and routing metadata.</li>
+        <li>Basic channel statistics such as notification count and traffic bytes.</li>
+        <li>Request-signing metadata used to reject replayed requests.</li>
+    </ul>
+    <p>Queued relay data is removed after delivery where applicable, and inactive channel data is cleared after 30 days of inactivity. If you configure a self-hosted server, that server is operated under your control and is not covered by Novaryn's official relay operation.</p>
+
+    <h2>Data Stored Locally on Your Device</h2>
+    <p>The App stores the following data locally:</p>
+    <ul>
+        <li>Role, server URL, channel ID, AES pairing key, device ID, device token, and device display name.</li>
+        <li>Forwarding preferences for apps and notification channels.</li>
+        <li>Cached paired-device and channel-stat information.</li>
+        <li>Local notification history, including sent and received notification summaries and details, limited to the most recent 300 records.</li>
+    </ul>
+    <p>Local notification history is stored on your device and can be cleared from inside the App. The App disables Android backup for its app data.</p>
+
+    <h2>Permissions Requested</h2>
+    <ul>
+        <li><code>Notification Listener</code> — read selected notifications for forwarding and perform notification actions you request.</li>
+        <li><code>POST_NOTIFICATIONS</code> — show forwarded notifications on Android 13 and later.</li>
+        <li><code>INTERNET</code> — communicate with the configured relay server.</li>
+        <li><code>CAMERA</code> — scan pairing QR codes. The camera is used only while scanning.</li>
+        <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_DATA_SYNC</code> — keep relay synchronization active in the background.</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code> — restart relay-related services after device reboot when configured.</li>
+        <li><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code> — optionally ask Android to allow more reliable background forwarding.</li>
+    </ul>
+
+    <h2>Third-Party Services</h2>
+    <p>The App does not include advertising SDKs, analytics SDKs, tracking SDKs, or automatic crash reporting SDKs.</p>
+
+    <h2>How We Use Data</h2>
+    <p>Data handled by the App is used only to provide notification forwarding, encrypted pairing, paired-device management, remote notification actions, local history, and relay reliability. We do not sell your data or use it for advertising, profiling, or unrelated third-party sharing.</p>
+
+    <h2>Children's Privacy</h2>
+    <p>The App is not directed to children. We do not knowingly collect personal information from children. The App does not require accounts or profiles.</p>
+
+    <h2>Changes to This Policy</h2>
+    <p>If this policy changes, the updated version will be posted on this page with a new effective date. Material privacy changes will be noted in the App or release notes where practical.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this privacy policy can be sent to:</p>
+    <p><strong>novaryn@64bit.us</strong></p>
+
+    <div class="footer">
+        &copy; 2026 Novaryn. All rights reserved.
+    </div>
+</div>
+</body>
+</html>

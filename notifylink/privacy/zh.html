@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隐私政策 — NotifyLink</title>
+    <style>
+        :root { --bg: #0f172a; --text: #e2e8f0; --dim: #94a3b8; --accent: #22d3ee; --border: rgba(255,255,255,0.08); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+        .container { max-width: 760px; margin: 0 auto; padding: 40px 24px 60px; }
+        .lang-switch { text-align: right; margin-bottom: 24px; }
+        .lang-switch a { color: var(--accent); text-decoration: none; font-size: 0.9rem; padding: 6px 14px; border: 1px solid var(--border); border-radius: 6px; }
+        .lang-switch a:hover { background: rgba(34,211,238,0.1); }
+        h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+        .subtitle { color: var(--dim); font-size: 0.9rem; margin-bottom: 32px; }
+        h2 { font-size: 1.15rem; font-weight: 600; margin: 28px 0 12px; color: var(--accent); }
+        p, ul { margin-bottom: 16px; color: var(--dim); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 6px; }
+        strong { color: var(--text); }
+        code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--dim); font-size: 0.8rem; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="lang-switch"><a href="index.html">English</a></div>
+    <h1>隐私政策</h1>
+    <p class="subtitle">NotifyLink · 最后更新：2026 年 5 月 9 日</p>
+
+    <h2>概述</h2>
+    <p>NotifyLink（以下简称“本应用”）由 <strong>Novaryn</strong> 开发。本应用通过加密中继服务器在您已配对的 Android 设备之间转发通知。本政策说明本应用会处理哪些数据，以及这些数据如何被保护。</p>
+
+    <h2>账号与身份</h2>
+    <p>本应用不要求账号、电子邮箱、手机号或真实姓名。配对过程中，本应用会生成随机频道 ID、设备 ID、设备令牌和用于路由的设备显示名称。</p>
+
+    <h2>通知访问</h2>
+    <p>在副设备上，只有当您手动授予 Android 通知监听权限后，本应用才能读取通知。启用后，本应用可能读取转发和远程操作所需的通知数据，包括：</p>
+    <ul>
+        <li>应用名称和包名。</li>
+        <li>通知标题、正文、消息行、时间戳和通知元数据。</li>
+        <li>可用时的通知按钮和快捷回复字段。</li>
+        <li>用于镜像或清除转发通知的通知状态。</li>
+    </ul>
+    <p>您可以随时在 Android 系统设置中撤销通知监听权限，也可以在本应用内按应用或通知渠道关闭转发。</p>
+
+    <h2>端到端加密</h2>
+    <p>通知内容和远程控制命令会在您的设备上使用配对时创建的 AES-256-GCM 密钥加密。中继服务器不会接收或保存该 AES 密钥，因此无法解密通知内容或命令内容。</p>
+    <p>配对二维码或配对文本包含服务器地址、频道 ID 和 AES 密钥。请将其视为敏感信息，只分享给您自己控制的设备。</p>
+
+    <h2>中继服务器数据</h2>
+    <p>如果您使用内置官方中继服务器，服务器只处理和保存设备间消息路由所必需的数据：</p>
+    <ul>
+        <li>频道 ID、设备 ID、设备令牌、设备角色和显示名称。</li>
+        <li>加密通知载荷和加密命令载荷，以及 nonce 和路由元数据。</li>
+        <li>基础频道统计，例如通知数量和流量字节数。</li>
+        <li>用于拒绝重放请求的请求签名元数据。</li>
+    </ul>
+    <p>排队的中继数据会在适用情况下于送达后删除，连续 30 天无活动的频道数据会被清理。如果您配置自托管服务器，该服务器由您自行控制，不属于 Novaryn 官方中继服务的运营范围。</p>
+
+    <h2>设备本地存储的数据</h2>
+    <p>本应用会在设备本地保存以下数据：</p>
+    <ul>
+        <li>设备角色、服务器地址、频道 ID、AES 配对密钥、设备 ID、设备令牌和设备显示名称。</li>
+        <li>按应用和通知渠道设置的转发偏好。</li>
+        <li>缓存的已配对设备信息和频道统计信息。</li>
+        <li>本地通知历史，包括已发送和已接收通知的摘要与详情，最多保留最近 300 条记录。</li>
+    </ul>
+    <p>本地通知历史保存在您的设备上，可在本应用内清除。本应用已关闭 Android 应用数据备份。</p>
+
+    <h2>请求的权限</h2>
+    <ul>
+        <li><code>通知监听</code> — 读取所选通知用于转发，并执行您请求的通知操作。</li>
+        <li><code>POST_NOTIFICATIONS</code> — 在 Android 13 及以上系统显示转发通知。</li>
+        <li><code>INTERNET</code> — 与配置的中继服务器通信。</li>
+        <li><code>CAMERA</code> — 扫描配对二维码。摄像头仅在扫描时使用。</li>
+        <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_DATA_SYNC</code> — 在后台保持中继同步。</li>
+        <li><code>RECEIVE_BOOT_COMPLETED</code> — 在已配置的情况下，设备重启后恢复中继相关服务。</li>
+        <li><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code> — 可选地请求 Android 允许更可靠的后台转发。</li>
+    </ul>
+
+    <h2>第三方服务</h2>
+    <p>本应用不包含广告 SDK、分析 SDK、跟踪 SDK 或自动崩溃上报 SDK。</p>
+
+    <h2>数据用途</h2>
+    <p>本应用处理的数据仅用于提供通知转发、加密配对、配对设备管理、远程通知操作、本地历史和中继可靠性。我们不会出售您的数据，也不会将其用于广告、画像或无关的第三方共享。</p>
+
+    <h2>儿童隐私</h2>
+    <p>本应用并非面向儿童设计。我们不会有意收集儿童的个人信息。本应用不要求账号或个人资料。</p>
+
+    <h2>政策变更</h2>
+    <p>如果本政策发生变更，更新后的版本会发布在本页面并标注新的生效日期。重要隐私变更会在可行时于应用或版本说明中提示。</p>
+
+    <h2>联系我们</h2>
+    <p>如对本隐私政策有任何疑问，请通过以下方式联系我们：</p>
+    <p><strong>novaryn@64bit.us</strong></p>
+
+    <div class="footer">
+        &copy; 2026 Novaryn. 保留所有权利。
+    </div>
+</div>
+</body>
+</html>
